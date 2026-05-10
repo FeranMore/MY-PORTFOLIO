@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hassan Feranmi — Portfolio</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="about.html">HF.</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About</a></li>
+      <li><a href="port.html" class="active">Portfolio</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="section-label">My Work</div>
+      <h1 class="section-title">Selected <em>Projects</em></h1>
+      <p style="color:var(--muted); max-width:500px;">A collection of projects I've built — each one a reflection of my growth, creativity, and commitment to quality web development.</p>
+    </div>
+
+    <!-- PROJECTS -->
+    <section style="padding-top:0;">
+      <div class="grid-2">
+
+        <div class="card reveal" style="padding:0; overflow:hidden;">
+          <div class="project-img">[ Project Preview ]</div>
+          <div style="padding:1.5rem 2rem 2rem;">
+            <h3>Personal Blog Platform</h3>
+            <p style="margin-bottom:1rem;">A fully responsive blog website with clean typography, category filtering, and a smooth reading experience.</p>
+            <div>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="padding:0; overflow:hidden;">
+          <div class="project-img">[ Project Preview ]</div>
+          <div style="padding:1.5rem 2rem 2rem;">
+            <h3>E-Commerce Landing Page</h3>
+            <p style="margin-bottom:1rem;">A sleek product landing page with animated sections, a pricing table, and a call-to-action funnel.</p>
+            <div>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card reveal" style="padding:0; overflow:hidden;">
+          <div class="project-img">[ Project Preview ]</div>
+          <div style="padding:1.5rem 2rem 2rem;">
+            <h3>Portfolio Website</h3>
+            <p style="margin-bottom:1rem;">This very portfolio — designed and developed from scratch with a focus on elegance, performance, and personality.</p>
+            <div>
+              <span class="tag">HTML</span>
+              <span class="tag">CSS</span>
+              <span class="tag">JavaScript</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="text-align:center; padding-top:2rem;">
+      <div class="section-label">Have a project?</div>
+      <h2 class="section-title" style="margin:0 auto 1.5rem;">Let's build something <em>great</em></h2>
+      <a href="contact.html" class="btn btn-primary">Start a Conversation</a>
+    </section>
+
+    <footer>
+      <span class="footer-logo">HF.</span>
+      <span>© 2026 Hassan Feranmi. All rights reserved.</span>
+      <span>Web Developer</span>
+    </footer>
+  </div>
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

@@ -1,0 +1,129 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hassan Feranmi — Services</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="about.html">HF.</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About</a></li>
+      <li><a href="port.html">Portfolio</a></li>
+      <li><a href="service.html" class="active">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="section-label">What I Offer</div>
+      <h1 class="section-title">My <em>Services</em></h1>
+      <p style="color:var(--muted); max-width:500px;">From a single landing page to a full multi-page web experience — I deliver clean, modern, and responsive solutions tailored to your needs.</p>
+    </div>
+
+    <!-- SERVICES GRID -->
+    <section style="padding-top:0;">
+      <div class="grid-3">
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Web Design</h3>
+          <p>Beautiful, user-friendly website designs crafted with attention to layout, typography, color, and visual hierarchy.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Frontend Development</h3>
+          <p>Pixel-perfect HTML, CSS, and JavaScript implementation — turning designs into fully functional, interactive web pages.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Responsive Layouts</h3>
+          <p>Every website I build works flawlessly across all screen sizes — from desktops to tablets and mobile phones.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Landing Pages</h3>
+          <p>High-converting, visually striking landing pages designed to capture attention and drive action.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Portfolio Sites</h3>
+          <p>Showcase your work with a custom-designed portfolio that reflects your personality and professional brand.</p>
+        </div>
+
+        <div class="card reveal">
+          <div style="font-size:2rem; margin-bottom:1rem;">⬡</div>
+          <h3>Website Maintenance</h3>
+          <p>Ongoing support, bug fixes, content updates, and performance improvements to keep your site running smoothly.</p>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section>
+      <div class="section-label">How It Works</div>
+      <h2 class="section-title">My <em>Process</em></h2>
+      <div class="divider"></div>
+      <div class="grid-3">
+        <div class="reveal" style="padding:1.5rem;">
+          <div style="font-family:var(--font-display); font-size:4rem; color:var(--gold); opacity:0.4; line-height:1;">01</div>
+          <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0.5rem 0;">Discovery</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">We talk about your goals, audience, and vision so I understand exactly what you need.</p>
+        </div>
+        <div class="reveal" style="padding:1.5rem;">
+          <div style="font-family:var(--font-display); font-size:4rem; color:var(--gold); opacity:0.4; line-height:1;">02</div>
+          <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0.5rem 0;">Design & Build</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">I design and develop your site with clean code and a strong visual identity.</p>
+        </div>
+        <div class="reveal" style="padding:1.5rem;">
+          <div style="font-family:var(--font-display); font-size:4rem; color:var(--gold); opacity:0.4; line-height:1;">03</div>
+          <h3 style="font-family:var(--font-display); font-size:1.3rem; margin:0.5rem 0;">Launch</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">We review, refine, and launch — your site goes live ready to impress.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section style="text-align:center; padding-top:0;">
+      <h2 class="section-title">Ready to get <em>started?</em></h2>
+      <a href="contact.html" class="btn btn-primary">Hire Me</a>
+    </section>
+
+    <footer>
+      <span class="footer-logo">HF.</span>
+      <span>© 2026 Hassan Feranmi. All rights reserved.</span>
+      <span>Web Developer</span>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>

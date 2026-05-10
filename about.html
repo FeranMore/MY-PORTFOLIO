@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hassan Feranmi — About</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="about.html">HF.</a>
+    <div class="hamburger" id="hamburger">
+          <span></span><span></span><span></span>
+    </div>
+     <ul class="nav-links" id="navLinks">
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="port.html">Portfolio</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- HERO -->
+    <div class="hero">
+      <div class="hero-content">
+        <div class="hero-tag">Web Developer</div>
+        <h1>Hassan <span>Feranmi</span></h1>
+        <p>I craft elegant digital experiences — blending clean code with thoughtful design to build websites that leave a lasting impression.</p>
+        <div class="btn-group">
+          <a href="port.html" class="btn btn-primary">View My Work</a>
+          <a href="contact.html" class="btn btn-outline">Get In Touch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT SECTION -->
+    <section>
+        <div class="grid-2">
+        <div class="reveal">
+          <div class="section-label">Who I Am</div>
+          <h2 class="section-title">Passionate about the <em>web</em></h2>
+          <div class="divider"></div>
+          <p style="color:var(--muted); margin-bottom:1.2rem;">
+            I'm Hassan Feranmi, a dedicated web developer with a passion for turning ideas into polished, functional websites. I specialize in writing clean, efficient code that creates seamless user experiences.
+          </p>
+          <p style="color:var(--muted); margin-bottom:1.2rem;">
+            Whether it's a sleek landing page or a fully interactive web application, I bring both technical precision and creative thinking to every project I take on.
+          </p>
+          <p style="color:var(--muted);">
+            I'm always learning, always building, and always striving to push the boundaries of what's possible on the web.
+          </p>
+        </div>
+
+        <div class="reveal">
+          <div class="section-label">My Skills</div>
+          <h2 class="section-title">What I <em>Know</em></h2>
+          <div class="divider"></div>
+
+          <div class="skill-item">
+            <div class="skill-header"><span>HTML5</span><span>90%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="90"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>CSS3</span><span>75%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="75"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>JavaScript</span><span>65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header"><span>Responsive Design</span><span>65%</span></div>
+            <div class="skill-bar"><div class="skill-fill" data-width="65"></div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+     <section style="padding-top:0;">
+      <div class="grid-3">
+         <div class="card reveal">
+          <h3 style="font-size:3rem; color:var(--gold);">5+</h3>
+          <p>Projects Completed</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="font-size:3rem; color:var(--gold);">1+</h3>
+          <p>Years of Learning</p>
+        </div>
+        <div class="card reveal">
+          <h3 style="font-size:3rem; color:var(--gold);">100%</h3>
+          <p>Dedication to Craft</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+      <span class="footer-logo">HF.</span>
+      <span>© 2026 Hassan Feranmi. All rights reserved.</span>
+      <span>Web Developer</span>
+    </footer>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) {
+          setTimeout(() => e.target.classList.add('visible'), i * 120);
+        }
+      });
+    }, { threshold: 0.15 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Skill bars
+    const fills = document.querySelectorAll('.skill-fill');
+    const skillObserver = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.width = e.target.dataset.width + '%';
+        }
+      });
+    }, { threshold: 0.5 });
+    fills.forEach(f => skillObserver.observe(f));
+  </script>
+</body>
+</html>
+</body>
+</html>

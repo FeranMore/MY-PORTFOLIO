@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hassan Feranmi — Contact</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a class="nav-logo" href="about.html">HF.</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="about.html">About</a></li>
+      <li><a href="port.html">Portfolio</a></li>
+      <li><a href="service.html">Services</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+  </nav>
+
+  <div class="page">
+
+    <!-- PAGE HERO -->
+    <div class="page-hero">
+      <div class="section-label">Get In Touch</div>
+      <h1 class="section-title">Let's <em>Connect</em></h1>
+      <p style="color:var(--muted); max-width:500px;">Have a project in mind, a question to ask, or just want to say hello? I'd love to hear from you.</p>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section style="padding-top:0;"></section> 
+      <div class="grid-2" style="align-items:start; gap:4rem;">
+
+        <!-- Info -->
+        <div class="reveal"style="padding:1.5rem;">
+          <div class="section-label">Contact Info</div>
+          <h2 class="section-title">Always <em>available</em></h2>
+          <div class="divider"></div>
+
+          <div style="display:flex; flex-direction:column; gap:1.5rem;">
+            <div class="card">
+              <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.4rem;">EMAIL</div>
+              <p>feranmihassan2009@gmail.com</p>
+            </div>
+            <div class="card">
+              <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.4rem;">PHONE</div>
+              <p>+234 8052713740</p>
+            </div>
+            <div class="card">
+              <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.4rem;">LOCATION</div>
+              <p>Nigeria</p>
+            </div>
+            <div class="card">
+              <div style="font-size:0.72rem; letter-spacing:0.2em; color:var(--gold); margin-bottom:0.4rem;">AVAILABILITY</div>
+              <p>Open to freelance & collaboration</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form -->
+        <div class="reveal">
+          <div class="section-label">Send a Message</div>
+          <h2 class="section-title">Drop me a <em>line</em></h2>
+          <div class="divider"></div>
+
+          <div id="contactForm">
+            <div class="form-group">
+              <label for="name">Your Name</label>
+              <input type="text" id="name" placeholder="John Doe" />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="john@example.com" />
+            </div>
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <input type="text" id="subject" placeholder="Project Inquiry" />
+            </div>
+            <div class="form-group">
+              <label for="message">Message</label>
+              <textarea id="message" rows="5" placeholder="Tell me about your project..."></textarea>
+            </div>
+            <button class="btn btn-primary" id="sendBtn" onclick="handleSubmit()">Send Message</button>
+            <div id="successMsg" style="display:none; margin-top:1.2rem; color:var(--gold); font-size:0.9rem; letter-spacing:0.05em;">
+              ✓ Message sent! I'll get back to you soon.
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <footer>
+      <span class="footer-logo">HF.</span>
+      <span>© 2026 Hassan Feranmi. All rights reserved.</span>
+      <span>Web Developer</span>
+    </footer>
+  </div>
+  <script>
+     // Mobile nav toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    hamburger.addEventListener('click', () => navLinks.classList.toggle('open'));
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach((e, i) => {
+        if (e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i * 120);
+      });
+    }, { threshold: 0.1 });
+    reveals.forEach(el => observer.observe(el));
+
+    // Form submission
+    function handleSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+      if (!name || !email || !message) {
+        alert('Please fill in your name, email, and message.');
+        return;
+      }
+      document.getElementById('sendBtn').disabled = true;
+      document.getElementById('sendBtn').textContent = 'Sending...';
+      setTimeout(() => {
+        document.getElementById('successMsg').style.display = 'block';
+        document.getElementById('sendBtn').textContent = 'Sent!';
+      }, 1000);
+    }
+  </script>
+</body>
+</html>
